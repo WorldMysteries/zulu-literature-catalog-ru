@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шака — Рольф Рэймонд Р. Дхломо | Untold Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .brand, .back-link {
+      text-decoration: none;
+      color: var(--text-ink);
+    }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .back-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+    }
+    .back-link:hover { text-decoration: underline; }
+    .breadcrumbs {
+      margin: 28px 0 12px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+    .breadcrumbs a { color: var(--accent-lapis); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .work-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 36px;
+      margin: 16px 0 40px;
+    }
+    .kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 10px;
+    }
+    .byline {
+      margin: 0 0 24px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      padding: 18px 0;
+      margin: 0 0 24px;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .meta-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .summary {
+      margin: 0 0 28px;
+      font-size: 0.98rem;
+    }
+    .excerpt-box {
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 24px 0;
+      margin-bottom: 24px;
+    }
+    .excerpt {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.3rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .excerpt::first-letter {
+      font-size: 3.3rem;
+      line-height: 0.85;
+      font-weight: 600;
+      float: left;
+      margin: 4px 10px 0 0;
+      color: var(--accent-lapis);
+    }
+    .work-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+    .work-nav a {
+      color: var(--accent-lapis);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .work-nav a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .work-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">Untold Archive</a>
+      <a class="back-link" href="../index.html#zu-first-writers">Вернуться в каталог</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Путь">
+      <a href="../index.html">Каталог</a> ·
+      <a href="../index.html#zu-first-writers">Раздел II</a> ·
+      <span>Рольф Рэймонд Р. Дхломо</span>
+    </nav>
+
+    <article class="work-card">
+      <p class="kicker">Раздел II · Первые писатели и историки</p>
+      <h1>Шака</h1>
+      <p class="byline">Рольф Рэймонд Р. Дхломо (1901–1971)</p>
+
+      <div class="meta-grid">
+        <div>
+          <div class="meta-label">Шифр хранения</div>
+          <div class="meta-value">ЗУ-02.04</div>
+        </div>
+        <div>
+          <div class="meta-label">Год создания</div>
+          <div class="meta-value">1937</div>
+        </div>
+        <div>
+          <div class="meta-label">Жанр</div>
+          <div class="meta-value">Историческая повесть</div>
+        </div>
+      </div>
+
+      <h2 class="section-label">Аннотация</h2>
+      <p class="summary">Рассказ о воспитании будущего царя, его реформах армии и трагическом конце.</p>
+
+      <div class="excerpt-box">
+        <h2 class="section-label">На что обратить внимание</h2>
+        <p class="excerpt">Попытка уравновесить миф и историю.</p>
+      </div>
+
+      <div class="work-nav">
+        <div><a href="./rrr-dhlomo-udingane.html">&larr; Дингане, сын Сензангаконы</a></div>
+        <div><a href="./vilakazi-inkondlo-kazulu.html">Инкондло ка Зулу («Песни зулу») &rarr;</a></div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

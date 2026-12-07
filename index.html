@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог зулусской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-muted: #EFECE6;
+      --text-ink: #141413;
+      --text-muted: #57534E;
+      --border-hairline: #E4E0D8;
+      --accent-lapis: #1B365D;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .header-stats {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 0 0 16px;
+      max-width: 18ch;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .toc-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-nav a:hover {
+      color: var(--accent-lapis);
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .catalog-section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-lapis);
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .author-card,
+    .author-details {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .author-details { padding: 0; }
+
+    .author-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid transparent;
+    }
+
+    .author-details[open] .author-summary {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    .author-summary::-webkit-details-marker { display: none; }
+
+    .author-heading strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .author-years, .tabular {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .author-body { padding: 18px 24px 24px; }
+
+    .author-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .author-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      line-height: 1.2;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .author-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .author-bio {
+      margin: 0 0 18px;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .works-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .work-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .work-item:target {
+      background: rgba(27, 54, 93, 0.05);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin-left: -10px;
+      margin-right: -10px;
+    }
+
+    .work-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 12px;
+    }
+
+    .work-code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .work-link {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent-lapis);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28);
+      transition: border-color 0.15s ease;
+    }
+
+    .work-link:hover {
+      border-bottom-color: var(--accent-lapis);
+    }
+
+    .work-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-summary {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer {
+      padding: 36px 0 48px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://untoldarchive.com/ru/">Untold Archive</a>
+      <div class="header-stats">6 разделов · 15 авторов · 21 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель</p>
+      <h1 class="hero-title">Каталог зулусской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и литературные разделы Южной Африки от устной поэзии бардов до современной прозы, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#zu-oral">Раздел I: Устная традиция: изибонго, сказки и пословицы</a>
+        <a href="#zu-first-writers">Раздел II: Первые писатели и историки</a>
+        <a href="#zu-poetry">Раздел III: Современная поэзия и роман на зулу</a>
+        <a href="#zu-epic">Раздел IV: Мифология и эпос</a>
+        <a href="#zu-theatre">Раздел V: Театр и драма</a>
+        <a href="#zu-english">Раздел VI: Англоязычная проза зулусских авторов</a>
+      </nav>
+    </section>
+
+      <section class="catalog-section" id="zu-oral">
+        <div class="section-header">
+          <p class="section-kicker">Раздел I · до XIX века</p>
+          <h2 class="section-title">Устная традиция: изибонго, сказки и пословицы</h2>
+          <p class="section-desc">Хвалебная поэзия бардов, сказки хранительниц очага и афоризмы старейшин — основа зулусского слова.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-imbongi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Имбонги (придворные барды)</h3>
+                  <p class="author-role">Певцы-хронисты зулусских правителей · <span class="tabular">устная традиция</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Профессиональные сказители, прославлявшие вождей и обличавшие их ошибки.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-izibongo-zikashaka">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-01.01</span>
+                    <a class="work-link" href="./works/imbongi-izibongo-zikashaka.html">Изибонго Шаки</a>
+                    <span class="work-meta">XIX в. · Хвалебная поэма</span>
+                  </div>
+                  <p class="work-summary">Образные «имена-похвалы» основателя зулусского государства: сравнения с бурей, слоном и огнём.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-izinganekwane">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Зулусские сказительницы</h3>
+                  <p class="author-role">Хранительницы сказочной традиции · <span class="tabular">устная традиция</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Бабушки и матери, рассказывавшие сказки у очага долгими вечерами.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-izinganekwane">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-01.02</span>
+                    <a class="work-link" href="./works/izinganekwane-izinganekwane.html">Изинганеква</a>
+                    <span class="work-meta">устная традиция · Народные сказки</span>
+                  </div>
+                  <p class="work-summary">Сказки о хитрых зайцах, великанах, глупых вождях и добрых животных, поучающие детей.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-izaga-elders">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Старейшины-ораторы</h3>
+                  <p class="author-role">Мастера речи и совета · <span class="tabular">устная традиция</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Знатоки обычаев, говорящие образно и афористично.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-izaga">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-01.03</span>
+                    <a class="work-link" href="./works/izaga-elders-izaga.html">Изага (пословицы)</a>
+                    <span class="work-meta">устная традиция · Афористика</span>
+                  </div>
+                  <p class="work-summary">Тысячи кратких изречений о жизни, власти, дружбе и труде, используемых в споре и наставлении.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="zu-first-writers">
+        <div class="section-header">
+          <p class="section-kicker">Раздел II · 1922–1937 годы</p>
+          <h2 class="section-title">Первые писатели и историки</h2>
+          <p class="section-desc">Хроника зулусской истории, первый роман и исторические повести.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-fuze">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Магема Фузе</h3>
+                  <p class="author-role">Хронист и писатель · <span class="tabular">ок. 1840–1922</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Бывший слуга епископа Колензо, записавший предания собственного народа.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-abantu-abamnyama">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-02.01</span>
+                    <a class="work-link" href="./works/fuze-abantu-abamnyama.html">Чёрные люди и откуда они пришли</a>
+                    <span class="work-meta">1922 · Историческая хроника</span>
+                  </div>
+                  <p class="work-summary">Рассказ о происхождении зулусов, правлении Шаки, Дингане и Мпанде, записанный по памяти и рассказам стариков.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-john-dube">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Джон Лангалибалеле Дубе</h3>
+                  <p class="author-role">Педагог, издатель и первый президент АНК · <span class="tabular">1871–1946</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Основатель школы Охлонге и газеты «Ilanga lase Natal».</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-insila-kashaka">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-02.02</span>
+                    <a class="work-link" href="./works/john-dube-insila-kashaka.html">Инсила Шаки («Слуга Шаки»)</a>
+                    <span class="work-meta">1930 · Исторический роман</span>
+                  </div>
+                  <p class="work-summary">История верного слуги Шаки, рассказанная от первого лица, — первый роман на зулу.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-rrr-dhlomo">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Рольф Рэймонд Р. Дхломо</h3>
+                  <p class="author-role">Писатель и журналист · <span class="tabular">1901–1971</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Автор серии исторических повестей о зулусских правителях.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-udingane">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-02.03</span>
+                    <a class="work-link" href="./works/rrr-dhlomo-udingane.html">Дингане, сын Сензангаконы</a>
+                    <span class="work-meta">1936 · Историческая повесть</span>
+                  </div>
+                  <p class="work-summary">Жизнь Дингане — убийцы Шаки и предводителя зулусов в битве при Кровавой реке.</p>
+                </li>
+                <li class="work-item" id="work-ushaka">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-02.04</span>
+                    <a class="work-link" href="./works/rrr-dhlomo-ushaka.html">Шака</a>
+                    <span class="work-meta">1937 · Историческая повесть</span>
+                  </div>
+                  <p class="work-summary">Рассказ о воспитании будущего царя, его реформах армии и трагическом конце.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="zu-poetry">
+        <div class="section-header">
+          <p class="section-kicker">Раздел III · 1935–1961 годы</p>
+          <h2 class="section-title">Современная поэзия и роман на зулу</h2>
+          <p class="section-desc">Поэзия нового времени и первые романы о городе и деревне.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-vilakazi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Бенедикт Уоллет Вилакази</h3>
+                  <p class="author-role">Поэт, филолог и первый чёрный доктор наук ЮАР · <span class="tabular">1906–1947</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Создатель современной зулусской поэзии, соединивший европейские формы и народные интонации.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-inkondlo-kazulu">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-03.01</span>
+                    <a class="work-link" href="./works/vilakazi-inkondlo-kazulu.html">Инкондло ка Зулу («Песни зулу»)</a>
+                    <span class="work-meta">1935 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Первый сборник стихов на зулу: природа, любовь, утрата и размышления о судьбе народа.</p>
+                </li>
+                <li class="work-item" id="work-amalezulu">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-03.02</span>
+                    <a class="work-link" href="./works/vilakazi-amalezulu.html">Амал’езулу («Небесные зулусы»)</a>
+                    <span class="work-meta">1945 · Сборник стихов</span>
+                  </div>
+                  <p class="work-summary">Второй сборник поэта, где соединены патриотические мотивы и философская лирика.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-nyembezi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Клементе Лавенд Сибусисо Ньембези</h3>
+                  <p class="author-role">Филолог, писатель и издатель · <span class="tabular">1919–2000</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Профессор Витватерсрандского университета, автор романов, которые читали в школах.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-mntanami">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-03.03</span>
+                    <a class="work-link" href="./works/nyembezi-mntanami.html">Мнтанами! Мнтанами!</a>
+                    <span class="work-meta">1950 · Роман</span>
+                  </div>
+                  <p class="work-summary">История юноши Джабулане, соблазнённого городом Йоханнесбургом и погибающего в его опасностях.</p>
+                </li>
+                <li class="work-item" id="work-inkinsela-yasemgungundlovu">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-03.04</span>
+                    <a class="work-link" href="./works/nyembezi-inkinsela-yasemgungundlovu.html">Инкинсела из Мгунгундлову</a>
+                    <span class="work-meta">1961 · Роман</span>
+                  </div>
+                  <p class="work-summary">Рассказ о человеке, внезапно разбогатевшем, и обществе, не прощающем его перемен.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="zu-epic">
+        <div class="section-header">
+          <p class="section-kicker">Раздел IV · 1964–1981 годы</p>
+          <h2 class="section-title">Мифология и эпос</h2>
+          <p class="section-desc">Книги, превращающие устную мудрость в большие письменные произведения.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-mutwa">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Креди Мутва</h3>
+                  <p class="author-role">Сангома, скульптор и писатель · <span class="tabular">1921–2020</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Знаток зулусских преданий, записавший мифы для читателей всего мира.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-indaba-my-children">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-04.01</span>
+                    <a class="work-link" href="./works/mutwa-indaba-my-children.html">Индаба, дети мои</a>
+                    <span class="work-meta">1964 · Собрание мифов</span>
+                  </div>
+                  <p class="work-summary">Свод преданий о сотворении мира, героях и духах, рассказанный как наставление молодым.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-kunene">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мазиси Кунене</h3>
+                  <p class="author-role">Поэт, драматург и профессор · <span class="tabular">1930–2006</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Автор эпосов, написанных на зулу и переведённых на английский самим поэтом.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-emperor-shaka">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-04.02</span>
+                    <a class="work-link" href="./works/kunene-emperor-shaka.html">Император Шака Великий</a>
+                    <span class="work-meta">1979 · Эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Поэма о жизни Шаки — от рождения до гибели, в духе традиции изибонго.</p>
+                </li>
+                <li class="work-item" id="work-anthem-of-the-decades">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-04.03</span>
+                    <a class="work-link" href="./works/kunene-anthem-of-the-decades.html">Гимн десятилетий</a>
+                    <span class="work-meta">1981 · Эпическая поэма</span>
+                  </div>
+                  <p class="work-summary">Зулусская космогония: сотворение мира, жизнь и смерть, борьба сил добра и зла.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="zu-theatre">
+        <div class="section-header">
+          <p class="section-kicker">Раздел V · 1936–1988 годы</p>
+          <h2 class="section-title">Театр и драма</h2>
+          <p class="section-desc">Историческая драма, уличный театр и мюзикл, в которых зулусский язык и музыка звучат со сцены.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-hie-dhlomo">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Герберт Исаак Эрнест Дхломо</h3>
+                  <p class="author-role">Драматург, поэт и журналист · <span class="tabular">1903–1956</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Брат Рольфа Дхломо, один из основоположников чёрной драмы ЮАР.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-girl-who-killed-to-save">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-05.01</span>
+                    <a class="work-link" href="./works/hie-dhlomo-girl-who-killed-to-save.html">Девушка, которая убивала, чтобы спасти</a>
+                    <span class="work-meta">1936 · Историческая драма</span>
+                  </div>
+                  <p class="work-summary">Пьеса о пророчице Нонгкаусе, чьё предсказание привело к массовому голоду народа коса.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-ngema">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мбонгени Нгема</h3>
+                  <p class="author-role">Драматург, режиссёр и композитор · <span class="tabular">1955–2023</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Создатель мюзиклов о борьбе против апартеида.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-woza-albert">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-05.02</span>
+                    <a class="work-link" href="./works/ngema-woza-albert.html">Воза, Альберт!</a>
+                    <span class="work-meta">1981 · Пьеса</span>
+                  </div>
+                  <p class="work-summary">Два актёра изображают десятки персонажей, представляя, что Иисус возвращается в Южную Африку времён апартеида.</p>
+                </li>
+                <li class="work-item" id="work-sarafina">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-05.03</span>
+                    <a class="work-link" href="./works/ngema-sarafina.html">Сарафина!</a>
+                    <span class="work-meta">1987 · Мюзикл</span>
+                  </div>
+                  <p class="work-summary">Школьники Соуэто и их учительница в дни восстания 1976 года.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-gcina-mhlophe">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Гцина Мхлофе</h3>
+                  <p class="author-role">Рассказчица, актриса и писательница · <span class="tabular">род. 1958</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Мастер устного рассказа, соединяющая зулусские и коса традиции.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-have-you-seen-zandile">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-05.04</span>
+                    <a class="work-link" href="./works/gcina-mhlophe-have-you-seen-zandile.html">Видели ли вы Зандиле?</a>
+                    <span class="work-meta">1988 · Пьеса</span>
+                  </div>
+                  <p class="work-summary">История девочки, выросшей у бабушки, мечтающей учиться и найти свой голос.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+      <section class="catalog-section" id="zu-english">
+        <div class="section-header">
+          <p class="section-kicker">Раздел VI · 1965–2008 годы</p>
+          <h2 class="section-title">Англоязычная проза зулусских авторов</h2>
+          <p class="section-desc">Писатели, вышедшие из зулусского мира и писавшие по-английски о городе, изгнании и памяти.</p>
+        </div>
+        <div class="authors-grid">
+            <article class="author-card" id="author-lewis-nkosi">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Льюис Нкоси</h3>
+                  <p class="author-role">Писатель, критик и журналист · <span class="tabular">1936–2010</span></p>
+                </div>
+                <span class="author-count">2 произв.</span>
+              </header>
+              <p class="author-bio">Покинувший ЮАР в 1960 году, писавший о жизни в изгнании.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-home-and-exile">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-06.01</span>
+                    <a class="work-link" href="./works/lewis-nkosi-home-and-exile.html">Дом и изгнание</a>
+                    <span class="work-meta">1965 · Эссе</span>
+                  </div>
+                  <p class="work-summary">Эссе о литературе, расизме и жизни чёрного писателя под гнётом апартеида.</p>
+                </li>
+                <li class="work-item" id="work-mating-birds">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-06.02</span>
+                    <a class="work-link" href="./works/lewis-nkosi-mating-birds.html">Спаривающиеся птицы</a>
+                    <span class="work-meta">1986 · Роман</span>
+                  </div>
+                  <p class="work-summary">Исповедь чёрного юноши, ожидающего казни за обвинение в изнасиловании белой женщины.</p>
+                </li>
+              </ul>
+            </article>
+            <article class="author-card" id="author-mandla-langa">
+              <header class="author-header">
+                <div>
+                  <h3 class="author-name">Мандла Ланга</h3>
+                  <p class="author-role">Романист и политический деятель · <span class="tabular">род. 1950</span></p>
+                </div>
+                <span class="author-count">1 произв.</span>
+              </header>
+              <p class="author-bio">Бывший участник вооружённого сопротивления, ставший писателем.</p>
+              <ul class="works-list">
+                <li class="work-item" id="work-lost-colours-chameleon">
+                  <div class="work-row">
+                    <span class="work-code">ЗУ-06.03</span>
+                    <a class="work-link" href="./works/mandla-langa-lost-colours-chameleon.html">Утраченные цвета хамелеона</a>
+                    <span class="work-meta">2008 · Роман</span>
+                  </div>
+                  <p class="work-summary">Бывший борец с апартеидом возвращается в страну, изменившуюся до неузнаваемости.</p>
+                </li>
+              </ul>
+            </article>
+        </div>
+      </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Untold Archive — Собрание зулусской литературы</span>
+    <span>© <a href="https://untoldarchive.com/ru/" class="work-link">UntoldArchive.com</a></span>
+  </footer>
+</body>
+</html>
